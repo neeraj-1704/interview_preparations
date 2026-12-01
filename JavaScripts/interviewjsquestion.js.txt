@@ -1,0 +1,364 @@
+// Count the Occurrences of Each Element in an Array
+// Input: ['a', 'b', 'a', 'c', 'b', 'a']
+// Output: { a: 3, b: 2, c: 1 }
+
+arr = ['a', 'b', 'a', 'c', 'b', 'a'];
+obj = arr.reduce((acc, curr, indx, array) => {
+    acc[curr] = (acc[curr] || 0) + 1;
+    return acc;
+}, {});
+console.log(obj); //{a: 3, b: 2, c: 1}
+
+
+
+// Flatten a Deeply Nested Array
+// Input: [1, [2, [3, [4]]]]
+// Output: [1, 2, 3, 4]
+
+input = [1, [2, [3, [4]]]];
+console.log(input.flat(Infinity));
+
+//using recurrsion for the above question
+
+function flatten(arr) {
+    return arr.reduce((acc, curr) => { 
+        return Array.isArray(curr) ? acc.concat(flatten(curr)) : acc.concat(curr);
+    },[])
+}
+console.log(flatten(input));
+
+
+
+/***************************************************************************** */
+const data=[{category:"fruit", name:"apple"},
+{category:"vegetable", name:"carrot"},
+{category:"fruit", name:"banana"}]
+
+// result = [{category: "fruit", name:["apple", "banana"]}];
+
+let results = [];
+
+data.forEach((val, index)=>{
+    let result = {
+        category:val.category,
+        name: findSameCat(val.category)
+    }
+      results.push(result);
+});
+function findSameCat(category) {
+   let cats =  data.filter(cat => cat.category === category).map(val => val.name);
+   return cats;
+}
+let finalres = [];
+results.forEach(val => {
+    if(val.category === finalres.find(val)) finalres.push(val);
+})
+console.log(finalres);
+
+/************************** */
+
+const data = [
+  { category: "fruit", name: "apple" },
+  { category: "vegetable", name: "carrot" },
+  { category: "fruit", name: "banana" }
+];
+
+const result = data.reduce((acc, curr) => {
+  let found = acc.find(item => item.category === curr.category);
+  if (found) {
+    found.name.push(curr.name);
+  } else {
+    acc.push({ category: curr.category, name: [curr.name] });
+  }
+  return acc;
+}, []);
+
+console.log(result);
+// Output:
+// [
+//   { category: "fruit", name: ["apple", "banana"] },
+//   { category: "vegetable", name: ["carrot"] }
+// ]
+
+/************************************* */
+const arr = [1,2,3,4,5,6,7,8];
+let results = [];
+let i =0;
+while(i<arr.length){
+    let r = arr.slice(i,i+3);
+    results.push(r);
+    i=i+3;
+}
+
+console.log(results);
+
+
+const str = "nanthalala";
+let arr = str.split('');
+let result = [];
+arr.forEach(val => {
+    if(arr.indexOf(val) === arr.lastIndexOf(val)) result.push(val);
+});
+console.log(result.join(''));
+
+
+//*************************************************** */
+
+function flatten(obj, result={}){
+    for(let key in obj){
+        if(typeof obj[key] === 'object'){
+            flatten(obj[key], result);
+        } else{
+            result[key] = obj[key];
+        }
+    }
+    return result;
+}
+
+
+let obj = { b: { c: {abc: 3}, de: 22}, ef: 45}; ////{ef: 45, de: 22, abc: 3}
+console.log(flatten(obj));
+
+/************************************************************** */
+function isIsomorphic(str1, str2) {
+    // let arr1 = str1.split('');
+    // let arr2 = str2.split('');
+    let result  = {};
+        if(str1.length !== str2.length){
+            return false;
+        }
+        for(let i=0;i<str1.length;i++){
+            if(result[str1.charCodeAt(i)] === str2.charCodeAt(i)) {
+                continue;
+            } else if(result[str1.charCodeAt(i)] && result[str1.charCodeAt(i)] !== str2.charCodeAt(i)) {
+                return false;
+            } else {
+                result[str1.charCodeAt(i)] = str2.charCodeAt(i);
+                // let obj = {
+                //     str1.charCodeAt(i): str2.charCodeAt(i)
+                // }
+                // result = {...obj, ...result};
+            }
+        }
+        return true;
+}
+
+console.log(isIsomorphic('egg', 'foog'));
+
+/********************************** */
+Array.prototype.findAvg = function(){
+    let result = 0;
+    for(let i=0;i<this.length;i++){
+        result = result + this[i];
+    }
+    return (result/(this.length)); 
+}
+
+let arr = [100,200,300,200];
+console.log(arr.findAvg());
+
+
+
+//verizon
+/**************** */
+let numbers = [10, 20, 30, 40, 50, 60];
+const splicedItems = numbers.splice(-4, 2);
+const slicedItems = numbers.slice(-3);
+console.log("1. Spliced Items:", splicedItems);
+console.log("2. Sliced Items:", slicedItems);
+console.log("3. Final Array:", numbers);
+
+/************************************* */
+var a = 10; 
+function foo() { 
+console.log( a); 
+if (true) { 
+console.log(b); 
+var a = 20; 
+let b = 30; 
+function bar() { 
+return 40; 
+} 
+console.log(a); 
+} 
+console.log( a); 
+} 
+console.log(a); 
+foo(); 
+console.log(a);
+
+/*************************** */
+console.log('Start'); 
+setImmediate(() => { console.log('setImmediate'); }); 
+setTimeout(() => { console.log('setTimeout'); }, 0); 
+process.nextTick(() => { console.log('process.nextTick'); });
+Promise.resolve().then(() => { console.log('Promise.resolve().then()'); }); 
+console.log('End');
+
+
+/**************************** */
+function group(arr){
+    let result = [];
+
+    let s = arr.map(data => {
+       return data.split('').sort().join(''); //o(n)
+    });
+   
+    let r = {};
+    s.forEach((d, i)=>{
+        if(r[d]) {
+            r[d].push(arr[i]);
+        } else{
+            r[d] = [arr[i]];
+        }
+    }) //o(n)
+     
+
+    for(let key in r ){
+      
+        result.push(r[key]);
+    }
+    console.log(r);
+    result.sort((a,b)=>a.length-b.length); //o(n)
+    return result;
+
+}
+
+
+
+function findIndx(arr) {
+    for(let i=0;i<arr.length;i++){
+        if(i === 0) continue;
+        if(i > 0){
+           let sum1 = arr.slice(i, i+1);
+           console.log(sum1);
+           let sum2 = arr.slice(i+1); 
+           console.log(sum2);
+         //  console.log(sum1, sum2);
+           if(sum1 === sum2){
+               console.log(i+1);
+               return i+1;
+
+           }else{
+                continue;
+           }
+          
+        }
+    }
+        
+}
+
+let arr = [-7, 1, 5, 2, -4, 3, 0 ];
+console.log(findIndx(arr));
+
+// let input = ["eat","tea","tan","ate","nat","bat"];
+
+// console.log(group(input));
+
+/******************** */
+Input: ["eat","tea","tan","ate","nat","bat"] 
+    Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+    function findAnagram(arr){
+        const result = {};
+        for(const word of arr){
+            let key = word.split('').sort().join('');
+            if(!results[map]){
+                result[map]=[];
+            }
+            result[map].push(word);
+        }
+        return Object.values(result);
+    }
+
+
+/******************************** */
+
+
+Input:  [ -7, 1, 5, 2, -4, 3, 0 ]
+    Output: 3
+
+ //   left elem = -7, 1, 5 => sum = -1
+//right elem = -4, 3, 0 => sum = -1
+//output: index 3
+
+function findInd(arr){
+    const totalSum = arr.reduce((acc,curr) => acc+curr,0);
+    let leftsum = 0;
+    let rightsum = 0;
+    for(let i=0;i<arr.length;i++){
+        rightsum = totalSum-leftsum-arr[i];
+        if(leftsum === rightsum) return i;
+        else leftsum+=arr[i];
+    }
+    return -1;
+}
+
+
+
+/***************************** */
+// flattenDepth
+// arr = [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+// n
+
+// n=0
+// [1, 2, 3, [4, 5, 6], [7, 8, [9, 10, 11], 12], [13, 14, 15]]
+
+// n=1
+// [1, 2, 3, 4, 5, 6, 7, 8, [9, 10, 11], 12, 13, 14, 15]
+
+// n=2
+// [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+let i = 1;
+function flatten(arr, n) {
+  if (n === 0) {
+    return arr;
+  }
+
+  return arr.reduce((acc, curr) => {
+    if (Array.isArray(curr) && i <= n) {
+      acc = acc.concat(flatten(curr, i));
+      i++;
+    } else {
+      acc = acc.concat(curr);
+    }
+    return acc;
+  }, []);
+}
+
+console.log(
+  flatten([1, 2, 3, [4, [5], 6], [7, 8, [9, [10, 11]], 12], [13, 14, 15]], 3)
+);
+
+
+/**one.com */
+function calculateScore(frames) {
+  const rolls = frames.reduce((acc, curr) => acc.concat(curr), []);
+  let finalScore = 0;
+  let index = 0;
+
+  for (let j = 0; j < 10; j++) {
+    const firstRolling = rolls[index] ?? 0;
+    const secondRolling = rolls[index + 1] ?? 0;
+
+    if (firstRolling === 10) {
+      const bonus_1 = rolls[index + 1] ?? 0;
+      const bonus_2 = rolls[index + 2] ?? 0;
+      finalScore += 10 + bonus_1 + bonus_2;
+      index += 1;
+    } else if (firstRolling + secondRolling === 10) {
+      const bonus = rolls[index + 2] ?? 0;
+      finalScore += 10 + bonus;
+      index += 2;
+    } else {
+      finalScore += firstRolling + secondRolling;
+      index += 2;
+    }
+  }
+
+  return finalScore;
+}
+
+const game1 = [[5, 3], [10], [4, 6]];
+console.log(calculateScore(game1));
