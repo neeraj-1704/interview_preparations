@@ -2,7 +2,8 @@
 
 -- Table creation with the contrains
 
-CREATE TABLE  user {
+CREATE TABLE  user
+(
 
     id INT PRIMERY KEY,
     name varchar(30) not null
@@ -11,16 +12,16 @@ CREATE TABLE  user {
 	age int CHECK(age >=19)
 	pincode int
 
-}
+)
 
-CREATE TABLE ORDERS {
+CREATE TABLE ORDERS (
         id INT PRIMERY KEY,
         customer_id int not null,
         amount Decimal (10,7),
         paid Boolean Default FALSE,
         order_date DATE ,
         FOREIGN KEY (customer_id) REFERENCES user(id)
-}
+)
 
 
 -- ALTER command - (used for the Add , remove, rename the column name )
